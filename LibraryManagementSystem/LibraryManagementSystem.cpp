@@ -1,8 +1,10 @@
 #include <iostream>
 #include <memory>
 #include <exception>
+#include <vector>
 
 #include "LibraryManager.h"
+#include "LibraryItem.h"
 #include "Book.h"
 #include "Magazine.h"
 #include "DVD.h"
@@ -18,6 +20,7 @@ void showMenu()
     cout << "========== Library Management System ==========" << endl;
     cout << "1. Add new library item" << endl;
     cout << "2. Display all library items" << endl;
+    cout << "3. Search library items" << endl;
     cout << "0. Exit" << endl;
     cout << "===============================================" << endl;
 }
@@ -110,6 +113,96 @@ void addItemMenu(LibraryManager& library)
     cout << "Item added successfully." << endl;
 }
 
+void displaySearchResults(const vector<LibraryItem*>& results)
+{
+    if (results.empty())
+    {
+        cout << "No matching items found." << endl;
+        return;
+    }
+
+    cout << endl;
+    cout << "Search Results" << endl;
+    cout << "--------------" << endl;
+
+    for (size_t i = 0; i < results.size(); i++)
+    {
+        cout << "Result #" << i + 1 << endl;
+        results[i]->display();
+        cout << endl;
+    }
+}
+
+void searchMenu(LibraryManager& library)
+{
+    cout << endl;
+    cout << "Search by:" << endl;
+    cout << "1. ID" << endl;
+    cout << "2. Title keyword" << endl;
+    cout << "3. Creator / author / publisher / director" << endl;
+    cout << "4. Publication year" << endl;
+    cout << "5. Item type" << endl;
+
+    int choice = readInt("Enter choice: ");
+
+    switch (choice)
+    {
+    case 1:
+    {
+        int id = readInt("Enter ID: ");
+        LibraryItem* item = library.findItemById(id);
+
+        if (item == nullptr)
+        {
+            cout << "Item not found." << endl;
+        }
+        else
+        {
+            cout << endl;
+            item->display();
+        }
+
+        break;
+    }
+
+    case 2:
+    {
+        string keyword = readText("Enter title keyword: ");
+        vector<LibraryItem*> results = library.searchByTitle(keyword);
+        displaySearchResults(results);
+        break;
+    }
+
+    case 3:
+    {
+        string keyword = readText("Enter creator keyword: ");
+        vector<LibraryItem*> results = library.searchByCreator(keyword);
+        displaySearchResults(results);
+        break;
+    }
+
+    case 4:
+    {
+        int year = readInt("Enter publication year: ");
+        vector<LibraryItem*> results = library.searchByYear(year);
+        displaySearchResults(results);
+        break;
+    }
+
+    case 5:
+    {
+        string type = readText("Enter type (Book, Magazine, DVD, ResearchPaper): ");
+        vector<LibraryItem*> results = library.searchByType(type);
+        displaySearchResults(results);
+        break;
+    }
+
+    default:
+        cout << "Invalid search option." << endl;
+        break;
+    }
+}
+
 int main()
 {
     LibraryManager library;
@@ -131,6 +224,10 @@ int main()
 
             case 2:
                 library.displayAll();
+                break;
+
+            case 3:
+                searchMenu(library);
                 break;
 
             case 0:

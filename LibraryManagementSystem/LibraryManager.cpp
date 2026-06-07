@@ -1,5 +1,6 @@
 #include "LibraryManager.h"
 #include "Exceptions.h"
+#include "Utils.h"
 
 #include <iostream>
 using namespace std;
@@ -54,6 +55,75 @@ LibraryItem* LibraryManager::findItemById(int id) const
 bool LibraryManager::isIdUnique(int id) const
 {
     return findItemById(id) == nullptr;
+}
+
+vector<LibraryItem*> LibraryManager::searchByTitle(const string& keyword) const
+{
+    vector<LibraryItem*> results;
+
+    for (const auto& item : items)
+    {
+        if (containsIgnoreCase(item->getTitle(), keyword))
+        {
+            results.push_back(item.get());
+        }
+    }
+
+    return results;
+}
+
+vector<LibraryItem*> LibraryManager::searchByCreator(const string& keyword) const
+{
+    vector<LibraryItem*> results;
+
+    for (const auto& item : items)
+    {
+        if (containsIgnoreCase(item->getCreator(), keyword))
+        {
+            results.push_back(item.get());
+        }
+    }
+
+    return results;
+}
+
+vector<LibraryItem*> LibraryManager::searchByYear(int year) const
+{
+    vector<LibraryItem*> results;
+
+    for (const auto& item : items)
+    {
+        if (item->getPublicationYear() == year)
+        {
+            results.push_back(item.get());
+        }
+    }
+
+    return results;
+}
+
+vector<LibraryItem*> LibraryManager::searchByType(const string& type) const
+{
+    vector<LibraryItem*> results;
+
+    string searchType = toLowerCase(type);
+
+    if (searchType == "research paper")
+    {
+        searchType = "researchpaper";
+    }
+
+    for (const auto& item : items)
+    {
+        string itemType = toLowerCase(item->getType());
+
+        if (itemType == searchType)
+        {
+            results.push_back(item.get());
+        }
+    }
+
+    return results;
 }
 
 int LibraryManager::getItemCount() const
