@@ -1,0 +1,9 @@
+Book|101|Introduction to C++|John Smith|2021|1|450|Programming||
+Book|102|Clean Code|Robert Martin|2008|1|464|Software Engineering||
+Book|103|The C++ Programming Language|Bjarne Stroustrup|2013|1|1366|Programming||
+Magazine|201|National Geographic|National Geographic Society|2023|1|58|March||
+Magazine|202|TIME Magazine|TIME USA|2022|1|12|June||
+DVD|301|The Imitation Game|Morten Tyldum|2014|1|114|PG-13||
+DVD|302|Inception|Christopher Nolan|2010|1|148|PG-13||
+ResearchPaper|401|AI in Education|M. Brown|2022|1|ACM Computing Surveys|10.1234/example||
+ResearchPaper|402|Machine Learning in Healthcare|A. Johnson|2020|1|IEEE Conference|10.5678/mlhealth||
