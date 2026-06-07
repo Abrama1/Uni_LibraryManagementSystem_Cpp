@@ -1,20 +1,33 @@
-// LibraryManagementSystem.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+
+#include "Book.h"
+#include "Magazine.h"
+#include "DVD.h"
+#include "ResearchPaper.h"
+
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    cout << "Library Management System" << endl;
+    cout << "Derived classes test" << endl << endl;
+
+    Book book(101, "Introduction to C++", "John Smith", 2021, true, 450, "Programming");
+    Magazine magazine(120, "National Geographic", "National Geographic Society", 2023, true, 58, "March");
+    DVD dvd(205, "The Imitation Game", "Morten Tyldum", 2014, true, 114, "PG-13");
+    ResearchPaper paper(310, "AI in Education", "M. Brown", 2022, true, "ACM Computing Surveys", "10.1234/example");
+
+    book.display();
+    cout << endl;
+
+    magazine.display();
+    cout << endl;
+
+    dvd.display();
+    cout << endl;
+
+    paper.display();
+    cout << endl;
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

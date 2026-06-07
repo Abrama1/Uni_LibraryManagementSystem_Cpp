@@ -128,7 +128,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Book.cpp" />
+    <ClCompile Include="DVD.cpp" />
+    <ClCompile Include="LibraryItem.cpp" />
     <ClCompile Include="LibraryManagementSystem.cpp" />
+    <ClCompile Include="LibraryManager.cpp" />
+    <ClCompile Include="Magazine.cpp" />
+    <ClCompile Include="ResearchPaper.cpp" />
+    <ClCompile Include="Utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Book.h" />
+    <ClInclude Include="DVD.h" />
+    <ClInclude Include="Exceptions.h" />
+    <ClInclude Include="LibraryItem.h" />
+    <ClInclude Include="LibraryManager.h" />
+    <ClInclude Include="Magazine.h" />
+    <ClInclude Include="ResearchPaper.h" />
+    <ClInclude Include="Utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
