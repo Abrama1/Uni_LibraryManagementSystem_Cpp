@@ -2,6 +2,7 @@
 #include <memory>
 #include <exception>
 #include <vector>
+#include <iomanip>
 
 #include "LibraryManager.h"
 #include "LibraryItem.h"
@@ -21,6 +22,8 @@ void showMenu()
     cout << "1. Add new library item" << endl;
     cout << "2. Display all library items" << endl;
     cout << "3. Search library items" << endl;
+    cout << "4. Borrow item" << endl;
+    cout << "5. Return item" << endl;
     cout << "0. Exit" << endl;
     cout << "===============================================" << endl;
 }
@@ -203,6 +206,29 @@ void searchMenu(LibraryManager& library)
     }
 }
 
+void borrowItemMenu(LibraryManager& library)
+{
+    int id = readInt("Enter item ID to borrow: ");
+    string borrowerName = readText("Enter borrower name: ");
+    string borrowDate = readText("Enter borrow date: ");
+
+    library.borrowItem(id, borrowerName, borrowDate);
+
+    cout << "Item borrowed successfully." << endl;
+}
+
+void returnItemMenu(LibraryManager& library)
+{
+    int id = readInt("Enter item ID to return: ");
+    int overdueDays = readInt("Enter overdue days: ");
+
+    double fee = library.returnItem(id, overdueDays);
+
+    cout << fixed << setprecision(2);
+    cout << "Item returned successfully." << endl;
+    cout << "Late fee: " << fee << " GEL" << endl;
+}
+
 int main()
 {
     LibraryManager library;
@@ -228,6 +254,14 @@ int main()
 
             case 3:
                 searchMenu(library);
+                break;
+
+            case 4:
+                borrowItemMenu(library);
+                break;
+
+            case 5:
+                returnItemMenu(library);
                 break;
 
             case 0:

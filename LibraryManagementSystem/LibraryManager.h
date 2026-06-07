@@ -24,5 +24,8 @@ public:
     vector<LibraryItem*> searchByYear(int year) const;
     vector<LibraryItem*> searchByType(const string& type) const;
 
+    void borrowItem(int id, const string& borrowerName, const string& borrowDate);
+    double returnItem(int id, int overdueDays);
+
     int getItemCount() const;
 };

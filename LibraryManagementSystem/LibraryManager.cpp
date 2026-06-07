@@ -126,6 +126,38 @@ vector<LibraryItem*> LibraryManager::searchByType(const string& type) const
     return results;
 }
 
+void LibraryManager::borrowItem(int id, const string& borrowerName, const string& borrowDate)
+{
+    LibraryItem* item = findItemById(id);
+
+    if (item == nullptr)
+    {
+        throw ItemNotFoundException("Item was not found.");
+    }
+
+    item->borrowItem(borrowerName, borrowDate);
+}
+
+double LibraryManager::returnItem(int id, int overdueDays)
+{
+    LibraryItem* item = findItemById(id);
+
+    if (item == nullptr)
+    {
+        throw ItemNotFoundException("Item was not found.");
+    }
+
+    if (item->isAvailable())
+    {
+        throw InvalidInputException("This item is not currently borrowed.");
+    }
+
+    double fee = item->calculateLateFee(overdueDays);
+    item->returnItem();
+
+    return fee;
+}
+
 int LibraryManager::getItemCount() const
 {
     return static_cast<int>(items.size());
