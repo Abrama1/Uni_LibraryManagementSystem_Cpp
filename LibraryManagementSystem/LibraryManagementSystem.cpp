@@ -26,6 +26,7 @@ void showMenu()
     cout << "5. Return item" << endl;
     cout << "6. Delete item" << endl;
     cout << "7. Sort items" << endl;
+    cout << "8. Generate library report" << endl;
     cout << "0. Exit" << endl;
     cout << "===============================================" << endl;
 }
@@ -305,6 +306,35 @@ void sortItemsMenu(LibraryManager& library)
     }
 }
 
+void reportMenu(LibraryManager& library)
+{
+    cout << endl;
+    cout << "Report options:" << endl;
+    cout << "1. Display report" << endl;
+    cout << "2. Export report to file" << endl;
+
+    int choice = readInt("Enter choice: ");
+
+    switch (choice)
+    {
+    case 1:
+        library.generateReport();
+        break;
+
+    case 2:
+    {
+        string filename = readText("Enter file name, for example library_report.txt: ");
+        library.exportReportToFile(filename);
+        cout << "Report exported successfully." << endl;
+        break;
+    }
+
+    default:
+        cout << "Invalid report option." << endl;
+        break;
+    }
+}
+
 int main()
 {
     LibraryManager library;
@@ -346,6 +376,10 @@ int main()
 
             case 7:
                 sortItemsMenu(library);
+                break;
+
+            case 8:
+                reportMenu(library);
                 break;
 
             case 0:

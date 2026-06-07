@@ -3,6 +3,7 @@
 #include "Utils.h"
 
 #include <iostream>
+#include <fstream>
 #include <algorithm>
 #include <utility>
 using namespace std;
@@ -228,6 +229,178 @@ void LibraryManager::sortByAvailability()
         {
             return a->isAvailable() > b->isAvailable();
         });
+}
+
+void LibraryManager::generateReport() const
+{
+    int availableCount = 0;
+    int borrowedCount = 0;
+    int bookCount = 0;
+    int magazineCount = 0;
+    int dvdCount = 0;
+    int researchPaperCount = 0;
+
+    for (const auto& item : items)
+    {
+        if (item->isAvailable())
+        {
+            availableCount++;
+        }
+        else
+        {
+            borrowedCount++;
+        }
+
+        if (item->getType() == "Book")
+        {
+            bookCount++;
+        }
+        else if (item->getType() == "Magazine")
+        {
+            magazineCount++;
+        }
+        else if (item->getType() == "DVD")
+        {
+            dvdCount++;
+        }
+        else if (item->getType() == "ResearchPaper")
+        {
+            researchPaperCount++;
+        }
+    }
+
+    cout << endl;
+    cout << "========== Library Report ==========" << endl;
+    cout << "Total items: " << items.size() << endl;
+    cout << "Available items: " << availableCount << endl;
+    cout << "Borrowed items: " << borrowedCount << endl;
+    cout << endl;
+
+    cout << "Items by type:" << endl;
+    cout << "Books: " << bookCount << endl;
+    cout << "Magazines: " << magazineCount << endl;
+    cout << "DVDs: " << dvdCount << endl;
+    cout << "Research papers: " << researchPaperCount << endl;
+    cout << endl;
+
+    if (items.empty())
+    {
+        cout << "Oldest item: none" << endl;
+        cout << "Newest item: none" << endl;
+    }
+    else
+    {
+        const LibraryItem* oldest = items[0].get();
+        const LibraryItem* newest = items[0].get();
+
+        for (const auto& item : items)
+        {
+            if (item->getPublicationYear() < oldest->getPublicationYear())
+            {
+                oldest = item.get();
+            }
+
+            if (item->getPublicationYear() > newest->getPublicationYear())
+            {
+                newest = item.get();
+            }
+        }
+
+        cout << "Oldest item: " << *oldest << endl;
+        cout << "Newest item: " << *newest << endl;
+    }
+
+    cout << "====================================" << endl;
+}
+
+void LibraryManager::exportReportToFile(const string& filename) const
+{
+    ofstream out(filename);
+
+    if (!out)
+    {
+        throw FileException("Could not create report file.");
+    }
+
+    int availableCount = 0;
+    int borrowedCount = 0;
+    int bookCount = 0;
+    int magazineCount = 0;
+    int dvdCount = 0;
+    int researchPaperCount = 0;
+
+    for (const auto& item : items)
+    {
+        if (item->isAvailable())
+        {
+            availableCount++;
+        }
+        else
+        {
+            borrowedCount++;
+        }
+
+        if (item->getType() == "Book")
+        {
+            bookCount++;
+        }
+        else if (item->getType() == "Magazine")
+        {
+            magazineCount++;
+        }
+        else if (item->getType() == "DVD")
+        {
+            dvdCount++;
+        }
+        else if (item->getType() == "ResearchPaper")
+        {
+            researchPaperCount++;
+        }
+    }
+
+    out << "========== Library Report ==========" << endl;
+    out << "Total items: " << items.size() << endl;
+    out << "Available items: " << availableCount << endl;
+    out << "Borrowed items: " << borrowedCount << endl;
+    out << endl;
+
+    out << "Items by type:" << endl;
+    out << "Books: " << bookCount << endl;
+    out << "Magazines: " << magazineCount << endl;
+    out << "DVDs: " << dvdCount << endl;
+    out << "Research papers: " << researchPaperCount << endl;
+    out << endl;
+
+    if (items.empty())
+    {
+        out << "Oldest item: none" << endl;
+        out << "Newest item: none" << endl;
+    }
+    else
+    {
+        const LibraryItem* oldest = items[0].get();
+        const LibraryItem* newest = items[0].get();
+
+        for (const auto& item : items)
+        {
+            if (item->getPublicationYear() < oldest->getPublicationYear())
+            {
+                oldest = item.get();
+            }
+
+            if (item->getPublicationYear() > newest->getPublicationYear())
+            {
+                newest = item.get();
+            }
+        }
+
+        out << "Oldest item: " << *oldest << endl;
+        out << "Newest item: " << *newest << endl;
+    }
+
+    out << "====================================" << endl;
+
+    out.close();
 }
 
 int LibraryManager::getItemCount() const

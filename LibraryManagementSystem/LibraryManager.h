@@ -35,5 +35,8 @@ public:
     void sortByType();
     void sortByAvailability();
 
+    void generateReport() const;
+    void exportReportToFile(const string& filename) const;
+
     int getItemCount() const;
 };
