@@ -27,5 +27,13 @@ public:
     void borrowItem(int id, const string& borrowerName, const string& borrowDate);
     double returnItem(int id, int overdueDays);
 
+    void deleteItemById(int id);
+    void deleteItemByIndex(int index);
+
+    void sortByTitle();
+    void sortByYear();
+    void sortByType();
+    void sortByAvailability();
+
     int getItemCount() const;
 };

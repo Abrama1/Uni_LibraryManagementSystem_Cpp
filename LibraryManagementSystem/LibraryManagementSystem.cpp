@@ -24,6 +24,8 @@ void showMenu()
     cout << "3. Search library items" << endl;
     cout << "4. Borrow item" << endl;
     cout << "5. Return item" << endl;
+    cout << "6. Delete item" << endl;
+    cout << "7. Sort items" << endl;
     cout << "0. Exit" << endl;
     cout << "===============================================" << endl;
 }
@@ -229,6 +231,80 @@ void returnItemMenu(LibraryManager& library)
     cout << "Late fee: " << fee << " GEL" << endl;
 }
 
+void deleteItemMenu(LibraryManager& library)
+{
+    cout << endl;
+    cout << "Delete by:" << endl;
+    cout << "1. ID" << endl;
+    cout << "2. Displayed index" << endl;
+
+    int choice = readInt("Enter choice: ");
+
+    switch (choice)
+    {
+    case 1:
+    {
+        int id = readInt("Enter item ID: ");
+        library.deleteItemById(id);
+        cout << "Item deleted successfully." << endl;
+        break;
+    }
+
+    case 2:
+    {
+        library.displayAll();
+
+        int index = readInt("Enter displayed item index: ");
+        library.deleteItemByIndex(index);
+        cout << "Item deleted successfully." << endl;
+        break;
+    }
+
+    default:
+        cout << "Invalid delete option." << endl;
+        break;
+    }
+}
+
+void sortItemsMenu(LibraryManager& library)
+{
+    cout << endl;
+    cout << "Sort by:" << endl;
+    cout << "1. Title" << endl;
+    cout << "2. Publication year" << endl;
+    cout << "3. Item type" << endl;
+    cout << "4. Availability status" << endl;
+
+    int choice = readInt("Enter choice: ");
+
+    switch (choice)
+    {
+    case 1:
+        library.sortByTitle();
+        cout << "Items sorted by title." << endl;
+        break;
+
+    case 2:
+        library.sortByYear();
+        cout << "Items sorted by publication year." << endl;
+        break;
+
+    case 3:
+        library.sortByType();
+        cout << "Items sorted by item type." << endl;
+        break;
+
+    case 4:
+        library.sortByAvailability();
+        cout << "Items sorted by availability status." << endl;
+        break;
+
+    default:
+        cout << "Invalid sort option." << endl;
+        break;
+    }
+}
+
 int main()
 {
     LibraryManager library;
@@ -262,6 +338,14 @@ int main()
 
             case 5:
                 returnItemMenu(library);
+                break;
+
+            case 6:
+                deleteItemMenu(library);
+                break;
+
+            case 7:
+                sortItemsMenu(library);
                 break;
 
             case 0:

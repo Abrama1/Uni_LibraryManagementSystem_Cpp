@@ -3,6 +3,8 @@
 #include "Utils.h"
 
 #include <iostream>
+#include <algorithm>
+#include <utility>
 using namespace std;
 
 void LibraryManager::addItem(unique_ptr<LibraryItem> item)
@@ -156,6 +158,76 @@ double LibraryManager::returnItem(int id, int overdueDays)
     item->returnItem();
 
     return fee;
+}
+
+void LibraryManager::deleteItemById(int id)
+{
+    if (items.empty())
+    {
+        throw InvalidInputException("Library is empty.");
+    }
+
+    for (auto it = items.begin(); it != items.end(); it++)
+    {
+        if ((*it)->getId() == id)
+        {
+            items.erase(it);
+            return;
+        }
+    }
+
+    throw ItemNotFoundException("Item was not found.");
+}
+
+void LibraryManager::deleteItemByIndex(int index)
+{
+    if (items.empty())
+    {
+        throw InvalidInputException("Library is empty.");
+    }
+
+    if (index < 1 || index > static_cast<int>(items.size()))
+    {
+        throw InvalidInputException("Invalid item index.");
+    }
+
+    items.erase(items.begin() + index - 1);
+}
+
+void LibraryManager::sortByTitle()
+{
+    sort(items.begin(), items.end(),
+        [](const unique_ptr<LibraryItem>& a, const unique_ptr<LibraryItem>& b)
+        {
+            return toLowerCase(a->getTitle()) < toLowerCase(b->getTitle());
+        });
+}
+
+void LibraryManager::sortByYear()
+{
+    sort(items.begin(), items.end(),
+        [](const unique_ptr<LibraryItem>& a, const unique_ptr<LibraryItem>& b)
+        {
+            return *a < *b;
+        });
+}
+
+void LibraryManager::sortByType()
+{
+    sort(items.begin(), items.end(),
+        [](const unique_ptr<LibraryItem>& a, const unique_ptr<LibraryItem>& b)
+        {
+            return a->getType() < b->getType();
+        });
+}
+
+void LibraryManager::sortByAvailability()
+{
+    sort(items.begin(), items.end(),
+        [](const unique_ptr<LibraryItem>& a, const unique_ptr<LibraryItem>& b)
+        {
+            return a->isAvailable() > b->isAvailable();
+        });
 }
 
 int LibraryManager::getItemCount() const
