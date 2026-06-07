@@ -1,12 +1,122 @@
 #include "LibraryManager.h"
 #include "Exceptions.h"
 #include "Utils.h"
+#include "Book.h"
+#include "Magazine.h"
+#include "DVD.h"
+#include "ResearchPaper.h"
 
 #include <iostream>
 #include <fstream>
 #include <algorithm>
 #include <utility>
 using namespace std;
+
+int parseIntStrict(const string& text)
+{
+    size_t index = 0;
+    int value = stoi(text, &index);
+
+    if (index != text.size())
+    {
+        throw InvalidInputException("Invalid number in file.");
+    }
+
+    return value;
+}
+
+bool idExistsInList(const vector<unique_ptr<LibraryItem>>& list, int id)
+{
+    for (const auto& item : list)
+    {
+        if (item->getId() == id)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+unique_ptr<LibraryItem> createItemFromFileParts(const vector<string>& parts)
+{
+    if (parts.size() < 8)
+    {
+        throw InvalidInputException("Invalid record format.");
+    }
+
+    string type = parts[0];
+    int id = parseIntStrict(parts[1]);
+    string title = parts[2];
+    string creator = parts[3];
+    int year = parseIntStrict(parts[4]);
+    int status = parseIntStrict(parts[5]);
+
+    if (status != 0 && status != 1)
+    {
+        throw InvalidInputException("Invalid availability status.");
+    }
+
+    bool available = status == 1;
+
+    unique_ptr<LibraryItem> item = nullptr;
+
+    if (type == "Book")
+    {
+        int pages = parseIntStrict(parts[6]);
+        string genre = parts[7];
+
+        item = make_unique<Book>(id, title, creator, year, true, pages, genre);
+    }
+    else if (type == "Magazine")
+    {
+        int issueNumber = parseIntStrict(parts[6]);
+        string month = parts[7];
+
+        item = make_unique<Magazine>(id, title, creator, year, true, issueNumber, month);
+    }
+    else if (type == "DVD")
+    {
+        int duration = parseIntStrict(parts[6]);
+        string ageRating = parts[7];
+
+        item = make_unique<DVD>(id, title, creator, year, true, duration, ageRating);
+    }
+    else if (type == "ResearchPaper")
+    {
+        string journalOrConference = parts[6];
+        string doi = parts[7];
+
+        item = make_unique<ResearchPaper>(id, title, creator, year, true, journalOrConference, doi);
+    }
+    else
+    {
+        throw InvalidInputException("Unknown item type.");
+    }
+
+    if (!available)
+    {
+        string borrowerName = "Unknown";
+        string borrowDate = "Unknown";
+
+        if (parts.size() >= 10)
+        {
+            if (!parts[8].empty())
+            {
+                borrowerName = parts[8];
+            }
+
+            if (!parts[9].empty())
+            {
+                borrowDate = parts[9];
+            }
+        }
+
+        item->borrowItem(borrowerName, borrowDate);
+    }
+
+    return item;
+}
 
 void LibraryManager::addItem(unique_ptr<LibraryItem> item)
 {
@@ -401,6 +511,74 @@ void LibraryManager::exportReportToFile(const string& filename) const
     out << "====================================" << endl;
 
     out.close();
+}
+
+void LibraryManager::saveItemsToFile(const string& filename) const
+{
+    ofstream out(filename);
+
+    if (!out)
+    {
+        throw FileException("Could not open file for saving.");
+    }
+
+    for (const auto& item : items)
+    {
+        item->saveToFile(out);
+    }
+
+    out.close();
+}
+
+int LibraryManager::loadItemsFromFile(const string& filename)
+{
+    ifstream in(filename);
+
+    if (!in)
+    {
+        throw FileException("Could not open file for loading.");
+    }
+
+    vector<unique_ptr<LibraryItem>> loadedItems;
+    string line;
+    int loadedCount = 0;
+    int skippedCount = 0;
+
+    while (getline(in, line))
+    {
+        line = trim(line);
+
+        if (line.empty())
+        {
+            continue;
+        }
+
+        try
+        {
+            vector<string> parts = split(line, '|');
+            unique_ptr<LibraryItem> item = createItemFromFileParts(parts);
+
+            if (idExistsInList(loadedItems, item->getId()))
+            {
+                skippedCount++;
+                continue;
+            }
+
+            loadedItems.push_back(move(item));
+            loadedCount++;
+        }
+        catch (...)
+        {
+            skippedCount++;
+        }
+    }
+
+    items = move(loadedItems);
+
+    cout << "Loaded records: " << loadedCount << endl;
+    cout << "Skipped invalid records: " << skippedCount << endl;
+
+    return loadedCount;
 }
 
 int LibraryManager::getItemCount() const

@@ -37,7 +37,9 @@ void ResearchPaper::saveToFile(ofstream& out) const
         << publicationYear << "|"
         << available << "|"
         << journalOrConference << "|"
-        << doi << endl;
+        << doi << "|"
+        << borrowerName << "|"
+        << borrowDate << endl;
 }
 
 double ResearchPaper::calculateLateFee(int overdueDays) const

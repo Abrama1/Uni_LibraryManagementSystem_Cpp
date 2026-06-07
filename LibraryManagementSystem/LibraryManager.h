@@ -38,5 +38,8 @@ public:
     void generateReport() const;
     void exportReportToFile(const string& filename) const;
 
+    void saveItemsToFile(const string& filename) const;
+    int loadItemsFromFile(const string& filename);
+
     int getItemCount() const;
 };

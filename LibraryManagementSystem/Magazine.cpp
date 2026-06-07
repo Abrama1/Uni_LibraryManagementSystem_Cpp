@@ -41,7 +41,9 @@ void Magazine::saveToFile(ofstream& out) const
         << publicationYear << "|"
         << available << "|"
         << issueNumber << "|"
-        << month << endl;
+        << month << "|"
+        << borrowerName << "|"
+        << borrowDate << endl;
 }
 
 double Magazine::calculateLateFee(int overdueDays) const

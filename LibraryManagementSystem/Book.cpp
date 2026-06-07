@@ -41,7 +41,9 @@ void Book::saveToFile(ofstream& out) const
         << publicationYear << "|"
         << available << "|"
         << pages << "|"
-        << genre << endl;
+        << genre << "|"
+        << borrowerName << "|"
+        << borrowDate << endl;
 }
 
 double Book::calculateLateFee(int overdueDays) const

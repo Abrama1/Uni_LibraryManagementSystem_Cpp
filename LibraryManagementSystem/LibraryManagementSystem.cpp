@@ -27,6 +27,8 @@ void showMenu()
     cout << "6. Delete item" << endl;
     cout << "7. Sort items" << endl;
     cout << "8. Generate library report" << endl;
+    cout << "9. Save items to file" << endl;
+    cout << "10. Load items from file" << endl;
     cout << "0. Exit" << endl;
     cout << "===============================================" << endl;
 }
@@ -335,6 +337,25 @@ void reportMenu(LibraryManager& library)
     }
 }
 
+void saveItemsMenu(LibraryManager& library)
+{
+    string filename = readText("Enter file name, for example library_data.txt: ");
+
+    library.saveItemsToFile(filename);
+
+    cout << "Items saved successfully." << endl;
+}
+
+void loadItemsMenu(LibraryManager& library)
+{
+    string filename = readText("Enter file name, for example library_data.txt: ");
+
+    int loadedCount = library.loadItemsFromFile(filename);
+
+    cout << "Load completed." << endl;
+    cout << "Total loaded items: " << loadedCount << endl;
+}
+
 int main()
 {
     LibraryManager library;
@@ -380,6 +401,14 @@ int main()
 
             case 8:
                 reportMenu(library);
+                break;
+
+            case 9:
+                saveItemsMenu(library);
+                break;
+
+            case 10:
+                loadItemsMenu(library);
                 break;
 
             case 0:

@@ -41,7 +41,9 @@ void DVD::saveToFile(ofstream& out) const
         << publicationYear << "|"
         << available << "|"
         << duration << "|"
-        << ageRating << endl;
+        << ageRating << "|"
+        << borrowerName << "|"
+        << borrowDate << endl;
 }
 
 double DVD::calculateLateFee(int overdueDays) const
